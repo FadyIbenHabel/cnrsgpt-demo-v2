@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CNRSGPT — Publications UCBL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" stroke="#1a73e8" stroke-width="2"/>
+        <path d="M8 13l2.5 2.5L16 10" stroke="#1a73e8" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h1>CNRSGPT - Publications UCBL</h1>
+    <div id="spinner" class="spinner" aria-label="Chargement" title="Chargement"></div>
+  </header>
+
+  <main class="container">
+    <section id="chat" class="chat" aria-live="polite" aria-busy="false">
+      <div class="msg bot">
+        <p>Bonjour 👋 Je suis CNRSGPT. Posez une question sur les publications de l’Université Lyon 1.</p>
+        <ul class="sources">
+          <li>Les réponses sont sourcées et résumées de manière contextuelle.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="suggestions">
+      <button class="pill" data-suggest="Quels papiers récents sur la détection d’anomalies à Lyon 1 ?">Anomalies à Lyon 1</button>
+      <button class="pill" data-suggest="Différence entre modèles génératifs et discriminatifs selon les articles ?">Génératif vs discriminatif</button>
+      <button class="pill" data-suggest="Qui travaille sur les graphes de connaissances à Lyon 1 ?">Graphes de connaissances</button>
+      <button class="pill" data-suggest="Donne-moi 3 références clés (titre + année + lien) sur RAG en recherche académique.">3 références RAG</button>
+    </section>
+
+    <section class="inputbar">
+      <input id="userInput" placeholder="Tapez votre question…" aria-label="Saisir votre question"/>
+      <button id="sendBtn" class="send">Envoyer</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small> CNRSGPT - RAG + Vector Search + LLM • © 2025</small>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
